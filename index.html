@@ -1,0 +1,990 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Herramienta FODA - Evaluación Estratégica Integrada</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 20px;
+      background-color: #f5f7fa;
+    }
+    h1, h2 {
+      color: #004a80;
+    }
+    .center {
+      text-align: center;
+    }
+    .menu-container {
+      margin-top: 60px;
+      text-align: center;
+    }
+    .menu-button {
+      padding: 14px 30px;
+      margin: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    #btnModuloRestrictivos {
+      background-color: #d32f2f;
+      color: #fff;
+    }
+    #btnModuloApalancamiento {
+      background-color: #2e7d32;
+      color: #fff;
+    }
+    .descripcion-menu {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #333;
+    }
+    fieldset {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-bottom: 20px;
+      background-color: #ffffff;
+    }
+    legend {
+      font-weight: bold;
+      color: #004a80;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    textarea, select, input[type="text"] {
+      width: 100%;
+      padding: 6px;
+      box-sizing: border-box;
+      margin-top: 4px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 8px 16px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+    #btnCalcular {
+      background-color: #007acc;
+      color: #fff;
+    }
+    #btnLimpiar {
+      background-color: #ccc;
+      margin-left: 10px;
+    }
+    #btnResumen {
+      background-color: #4caf50;
+      color: #fff;
+      margin-left: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background-color: #ffffff;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+      font-size: 13px;
+      vertical-align: top;
+    }
+    th {
+      background-color: #004a80;
+      color: #fff;
+    }
+
+    .btnEliminar {
+      background-color: #d9534f;
+      color: white;
+      padding: 4px 10px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 12px;
+      border: none;
+    }
+
+    .nivel-MUYALTO { background-color: #000000; color: #ffffff; }
+    .nivel-ALTO    { background-color: #c0c0c0; }
+    .nivel-MEDIA   { background-color: #ffe4c4; }
+    .nivel-BAJA    { background-color: #e2f3ff; }
+
+    .resultado {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .semaforo {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid #555;
+    }
+    .sem-q1 { background-color: #ff4d4d; }
+    .sem-q2 { background-color: #ffd633; }
+    .sem-q3 { background-color: #ff9900; }
+    .sem-q4 { background-color: #4caf50; }
+
+    #resumenCuadrantes {
+      margin-top: 30px;
+    }
+    .cuadrantes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+      min-height: 260px;
+    }
+    .cuadrante-box {
+      border: 1px solid #888;
+      padding: 8px;
+      font-size: 13px;
+      position: relative;
+      box-sizing: border-box;
+    }
+    .cuadrante-titulo {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    .cuadrante-etiqueta {
+      font-size: 11px;
+      font-style: italic;
+      margin-bottom: 5px;
+    }
+    .cuadrante-items {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .cuadrante-items li {
+      margin-bottom: 3px;
+    }
+    .quad-I  { background-color: #ffe5e5; }
+    .quad-II { background-color: #fff4cc; }
+    .quad-III{ background-color: #ffe0b3; }
+    .quad-IV { background-color: #e5f7e5; }
+
+    .leyenda-resumen {
+      display: inline-block;
+      margin-left: 10px;
+      margin-top: 15px;
+      font-size: 11px;
+      font-style: italic;
+      color: #333;
+      max-width: 420px;
+      vertical-align: middle;
+    }
+
+    #moduloRestrictivos,
+    #moduloApalancamiento {
+      display: none;
+      margin-top: 20px;
+    }
+
+    .volver-menu {
+      margin-top: 10px;
+      background-color: #757575;
+      color: #fff;
+    }
+
+    /* Apalancamiento FO */
+    #tablaFO th {
+      background-color: #1b5e20;
+    }
+    #resumenApalancamiento {
+      margin-top: 30px;
+    }
+    .resumen-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .resumen-box {
+      border: 1px solid #888;
+      padding: 10px;
+      font-size: 13px;
+      box-sizing: border-box;
+    }
+    .resumen-box h3 {
+      margin-top: 0;
+      margin-bottom: 2px;
+    }
+    .resumen-etiqueta {
+      font-size: 11px;
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+    .resumen-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .resumen-box li {
+      margin-bottom: 3px;
+    }
+    .apal-muy-alto {
+      background-color: #1b5e20; /* verde intenso */
+      color: #ffffff;
+    }
+    .apal-alto {
+      background-color: #43a047; /* verde medio */
+      color: #ffffff;
+    }
+    .apal-medio {
+      background-color: #c8e6c9; /* verde claro */
+      color: #000000;
+    }
+
+    #btnCalcularFO {
+      background-color: #007acc;
+      color: #fff;
+    }
+    #btnLimpiarFO {
+      background-color: #ccc;
+      margin-left: 10px;
+    }
+    #btnResumenFO {
+      background-color: #2e7d32;
+      color: #fff;
+      margin-left: 10px;
+    }
+    #btnAgregarObjetivo {
+      background-color: #00897b;
+      color: #fff;
+      font-size: 12px;
+      padding: 5px 12px;
+      margin-top: 10px;
+    }
+    #listaObjetivosTemp {
+      margin-top: 8px;
+      font-size: 12px;
+      padding-left: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- MENÚ PRINCIPAL -->
+<div id="menuPrincipal" class="menu-container">
+  <h1>Herramienta FODA – Evaluación Estratégica</h1>
+  <p class="descripcion-menu">
+    Seleccione el tipo de análisis que desea realizar:
+  </p>
+  <button id="btnModuloRestrictivos" class="menu-button">
+    Elementos Restrictivos: Debilidades y Amenazas
+  </button>
+  <button id="btnModuloApalancamiento" class="menu-button">
+    Apalancamiento: Fortalezas y Oportunidades
+  </button>
+</div>
+
+<!-- MÓDULO RESTRICTIVO (DEBILIDADES Y AMENAZAS) -->
+<div id="moduloRestrictivos">
+  <h2>Elementos Restrictivos: Debilidades y Amenazas</h2>
+  <button class="volver-menu" type="button" id="volverDesdeRestrictivos">Volver al menú principal</button>
+
+  <fieldset>
+    <legend>Datos del Elemento FODA Restrictivo</legend>
+
+    <label for="descripcion">Descripción del elemento</label>
+    <textarea id="descripcion" rows="3"
+      placeholder="Ej.: Dependencia alta del canal presencial en la sucursal Manta"></textarea>
+
+    <label for="tipoFoda">Tipo de elemento (FODA)</label>
+    <select id="tipoFoda">
+      <option value="">Seleccione…</option>
+      <option value="Debilidad">Debilidad</option>
+      <option value="Amenaza">Amenaza</option>
+    </select>
+
+    <label for="deficiencia">Deficiencia en la Gestión</label>
+    <select id="deficiencia">
+      <option value="">Seleccione…</option>
+      <option value="10">Muy Alto (MA) – 10</option>
+      <option value="6">Alto (A) – 6</option>
+      <option value="3">Medio (M) – 3</option>
+      <option value="1">Bajo (B) – 1</option>
+    </select>
+
+    <label for="afectacion">Afectación al Cliente</label>
+    <select id="afectacion">
+      <option value="">Seleccione…</option>
+      <option value="4">Continua (EC) – 4</option>
+      <option value="3">Frecuente (EF) – 3</option>
+      <option value="2">Ocasional (EO) – 2</option>
+      <option value="1">Esporádica (EE) – 1</option>
+    </select>
+
+    <label for="vinculacion">Vinculación al cumplimiento del Objetivo</label>
+    <select id="vinculacion">
+      <option value="">Seleccione…</option>
+      <option value="DIRECTA - E (100)">DIRECTA - E (100)</option>
+      <option value="DIRECTA - O (60)">DIRECTA - O (60)</option>
+      <option value="INDIRECTA (25)">INDIRECTA (25)</option>
+      <option value="LEVE (10)">LEVE (10)</option>
+    </select>
+
+    <label for="objetivo">Objetivo Estratégico</label>
+    <input type="text" id="objetivo" placeholder="Ej.: FE1 - Incrementar la rentabilidad del portafolio">
+
+    <div>
+      <button id="btnCalcular" type="button">Calcular y agregar</button>
+      <button id="btnLimpiar" type="button">Limpiar campos</button>
+      <button id="btnResumen" type="button">Resumen</button>
+      <span class="leyenda-resumen">
+        Pulse el botón Resumen para representar en un solo esquema todos los elementos del FODA en su cuadrante respectivo. Este esquema se graficará en la parte inferior del tablero.
+      </span>
+    </div>
+
+    <div id="mensaje" class="resultado"></div>
+  </fieldset>
+
+  <table id="tablaResultados">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Descripción</th>
+        <th>Tipo FODA</th>
+        <th>Deficiencia Gestión</th>
+        <th>Afectación Cliente</th>
+        <th>Nivel de Incertidumbre</th>
+        <th>Interpretación de Posibilidad de Afectación a la Relación con el Cliente</th>
+        <th>Vinculación al Objetivo</th>
+        <th>Objetivo Estratégico</th>
+        <th>Cuadrante</th>
+        <th>Nivel de Priorización</th>
+        <th>Semáforo</th>
+        <th>Interpretación del Nivel de Intervención</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+
+  <div id="resumenCuadrantes"></div>
+</div>
+
+<!-- MÓDULO APALANCAMIENTO (FORTALEZAS Y OPORTUNIDADES) -->
+<div id="moduloApalancamiento">
+  <h2>Apalancamiento: Fortalezas y Oportunidades</h2>
+  <button class="volver-menu" type="button" id="volverDesdeApalancamiento">Volver al menú principal</button>
+
+  <fieldset>
+    <legend>Datos del Elemento (Fortaleza / Oportunidad)</legend>
+
+    <label for="descripcionElemento">Descripción del elemento</label>
+    <textarea id="descripcionElemento" rows="3"
+      placeholder="Ej.: Alta capacidad de innovación en el desarrollo de nuevos productos"></textarea>
+
+    <label for="tipoElemento">Tipo de elemento (FODA)</label>
+    <select id="tipoElemento">
+      <option value="">Seleccione…</option>
+      <option value="Fortaleza">Fortaleza</option>
+      <option value="Oportunidad">Oportunidad</option>
+    </select>
+
+    <label for="eficienciaGestion">Nivel de Importancia</label>
+    <select id="eficienciaGestion">
+      <option value="">Seleccione…</option>
+      <option value="10">Muy Alta (MA) – 10</option>
+      <option value="6">Alta (A) – 6</option>
+      <option value="3">Media (M) – 3</option>
+      <option value="1">Baja (B) – 1</option>
+    </select>
+
+    <label for="afectacionCliente">Impacto - Contribución Positiva</label>
+    <select id="afectacionCliente">
+      <option value="">Seleccione…</option>
+      <option value="4">Continua (EC) – 4</option>
+      <option value="3">Frecuente (EF) – 3</option>
+      <option value="2">Ocasional (EO) – 2</option>
+      <option value="1">Esporádica (EE) – 1</option>
+    </select>
+  </fieldset>
+
+  <fieldset>
+    <legend>Objetivos Estratégicos Relacionados</legend>
+
+    <label for="objetivoTexto">Descripción del Objetivo Estratégico</label>
+    <input type="text" id="objetivoTexto" placeholder="Ej.: OE1 - Incrementar participación de mercado en 5%">
+
+    <label for="vinculacionObjetivo">Vinculación al cumplimiento del objetivo</label>
+    <select id="vinculacionObjetivo">
+      <option value="">Seleccione…</option>
+      <option value="DIRECTA - E (100)">DIRECTA - E (100)</option>
+      <option value="DIRECTA - O (60)">DIRECTA - O (60)</option>
+      <option value="INDIRECTA (25)">INDIRECTA (25)</option>
+      <option value="LEVE (10)">LEVE (10)</option>
+    </select>
+
+    <button id="btnAgregarObjetivo" type="button">Agregar objetivo al elemento</button>
+
+    <ul id="listaObjetivosTemp"></ul>
+
+    <div>
+      <button id="btnCalcularFO" type="button">Calcular y agregar elemento</button>
+      <button id="btnLimpiarFO" type="button">Limpiar campos</button>
+      <button id="btnResumenFO" type="button">Resumen</button>
+      <span class="leyenda-resumen">
+        Pulse el botón Resumen para visualizar agrupados los elementos según su Nivel de Apalancamiento (Muy Alto, Alto, Medio).
+      </span>
+    </div>
+
+    <div id="mensajeFO" class="resultado"></div>
+  </fieldset>
+
+  <table id="tablaFO">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Descripción del elemento</th>
+        <th>Tipo</th>
+        <th>Nivel de Importancia</th>
+        <th>Afectación al Cliente</th>
+        <th>Nivel de Apalancamiento</th>
+        <th>Conclusión de Aprovechamiento</th>
+        <th>Objetivos Relacionados (Objetivo – Vinculación)</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+
+  <div id="resumenApalancamiento"></div>
+</div>
+
+<script>
+  // ======== CONTROL DE VISTAS (MENÚ / MÓDULOS) =========
+  const menuPrincipal        = document.getElementById('menuPrincipal');
+  const moduloRestrictivos   = document.getElementById('moduloRestrictivos');
+  const moduloApalancamiento = document.getElementById('moduloApalancamiento');
+
+  document.getElementById('btnModuloRestrictivos').addEventListener('click', () => {
+    menuPrincipal.style.display = 'none';
+    moduloRestrictivos.style.display = 'block';
+  });
+
+  document.getElementById('btnModuloApalancamiento').addEventListener('click', () => {
+    menuPrincipal.style.display = 'none';
+    moduloApalancamiento.style.display = 'block';
+  });
+
+  document.getElementById('volverDesdeRestrictivos').addEventListener('click', () => {
+    moduloRestrictivos.style.display = 'none';
+    menuPrincipal.style.display = 'block';
+  });
+
+  document.getElementById('volverDesdeApalancamiento').addEventListener('click', () => {
+    moduloApalancamiento.style.display = 'none';
+    menuPrincipal.style.display = 'block';
+  });
+
+  // ======== MATRICES Y FUNCIONES COMUNES (Matriz de Incertidumbre) =========
+  const matrizIncertidumbre = {
+    10: {4: 'MUY ALTO', 3: 'MUY ALTO', 2: 'ALTO', 1: 'MEDIA'},
+    6:  {4: 'MUY ALTO', 3: 'ALTO',     2: 'MEDIA', 1: 'MEDIA'},
+    3:  {4: 'MEDIA',    3: 'MEDIA',    2: 'MEDIA', 1: 'BAJA'},
+    1:  {4: 'BAJA',     3: 'BAJA',     2: 'BAJA',  1: 'BAJA'}
+  };
+
+  const interpretacionPorNivel = {
+    'MUY ALTO':
+      'Situación muy deficiente – Exposición continua. Afectación frecuente.',
+    'ALTO':
+      'Situación deficiente. Afectación varias veces en el periodo analizado.',
+    'MEDIA':
+      'Situación mejorable. Afectación posible y sucede alguna vez.',
+    'BAJA':
+      'Circunstancias controladas o esporádicas. Afectación no esperada.'
+  };
+
+  function obtenerNivel(def, afe) {
+    return matrizIncertidumbre[Number(def)][Number(afe)];
+  }
+
+  function cssNivel(nivel) {
+    switch (nivel) {
+      case 'MUY ALTO': return 'nivel-MUYALTO';
+      case 'ALTO':     return 'nivel-ALTO';
+      case 'MEDIA':    return 'nivel-MEDIA';
+      case 'BAJA':     return 'nivel-BAJA';
+      default:         return '';
+    }
+  }
+
+  function determinarCuadrante(nivel, vinculacion) {
+    const niv = nivel.toUpperCase();
+    const v = vinculacion.toLowerCase();
+
+    const incAlta = (niv === 'MUY ALTO' || niv === 'ALTO');
+    const incBaja = (niv === 'MEDIA' || niv === 'BAJA');
+
+    const esDirecta = v.includes('directa');
+    const esLeveOIndirecta = v.includes('leve') || v.includes('indirecta');
+
+    if (esDirecta && incAlta) return 'I';
+    if (esDirecta && incBaja) return 'II';
+    if (esLeveOIndirecta && incAlta) return 'III';
+    if (esLeveOIndirecta && incBaja) return 'IV';
+    return '-';
+  }
+
+  function nivelPriorizacion(cuadrante) {
+    switch (cuadrante) {
+      case 'I':  return 'Muy Alta';
+      case 'II': return 'Alta';
+      case 'III':return 'Media';
+      case 'IV': return 'Baja';
+      default:   return '';
+    }
+  }
+
+  function claseSemaforo(cuadrante) {
+    switch (cuadrante) {
+      case 'I':  return 'sem-q1';
+      case 'II': return 'sem-q2';
+      case 'III':return 'sem-q3';
+      case 'IV': return 'sem-q4';
+      default:   return '';
+    }
+  }
+
+  function interpretacionIntervencion(cuadrante) {
+    if (cuadrante === 'I' || cuadrante === 'II') {
+      return 'Formular estrategia';
+    } else if (cuadrante === 'III') {
+      return 'Aceptar solo si hay gestión';
+    } else if (cuadrante === 'IV') {
+      return 'Mantener controles';
+    }
+    return '';
+  }
+
+  // ======== MÓDULO RESTRICTIVO: REFERENCIAS DOM =========
+  const tablaBody    = document.querySelector('#tablaResultados tbody');
+  const descripcion  = document.getElementById('descripcion');
+  const tipoFoda     = document.getElementById('tipoFoda');
+  const deficiencia  = document.getElementById('deficiencia');
+  const afectacion   = document.getElementById('afectacion');
+  const vinculacion  = document.getElementById('vinculacion');
+  const objetivo     = document.getElementById('objetivo');
+  const mensaje      = document.getElementById('mensaje');
+  const resumenDiv   = document.getElementById('resumenCuadrantes');
+
+  let datosFoda = [];
+  let contadorRestrictivo = 0;
+
+  function guardarEnLocalStorageRestrictivos() {
+    localStorage.setItem('fodaDatosRestrictivos', JSON.stringify(datosFoda));
+  }
+
+  function eliminarElementoRestrictivo(id, filaDOM) {
+    datosFoda = datosFoda.filter(e => e.id !== id);
+    guardarEnLocalStorageRestrictivos();
+    filaDOM.remove();
+  }
+
+  function agregarFilaDesdeObjeto(obj) {
+    const fila = document.createElement('tr');
+    fila.setAttribute('data-id', obj.id);
+
+    const claseNivel = cssNivel(obj.nivelIncertidumbre);
+    const claseSem = claseSemaforo(obj.cuadrante);
+
+    fila.innerHTML = `
+      <td>${obj.id}</td>
+      <td>${obj.descripcion}</td>
+      <td>${obj.tipo}</td>
+      <td>${obj.deficienciaTexto}</td>
+      <td>${obj.afectacionTexto}</td>
+      <td class="${claseNivel}">${obj.nivelIncertidumbre}</td>
+      <td>${obj.interpretacionIncertidumbre}</td>
+      <td>${obj.vinculacion}</td>
+      <td>${obj.objetivo}</td>
+      <td>${obj.cuadrante}</td>
+      <td>${obj.prioridad}</td>
+      <td><span class="semaforo ${claseSem}"></span></td>
+      <td>${obj.intervencion}</td>
+      <td><button class="btnEliminar">Eliminar</button></td>
+    `;
+
+    fila.querySelector('.btnEliminar').addEventListener('click', () => {
+      eliminarElementoRestrictivo(obj.id, fila);
+    });
+
+    tablaBody.appendChild(fila);
+  }
+
+  // Carga inicial RESTRICTIVOS
+  window.addEventListener('load', () => {
+    const guardado = localStorage.getItem('fodaDatosRestrictivos');
+    if (guardado) {
+      datosFoda = JSON.parse(guardado);
+      if (!Array.isArray(datosFoda)) datosFoda = [];
+      contadorRestrictivo = datosFoda.reduce((max, e) => e.id > max ? e.id : max, 0);
+      datosFoda.forEach(obj => agregarFilaDesdeObjeto(obj));
+    }
+  });
+
+  document.getElementById('btnCalcular').addEventListener('click', function() {
+    const desc = descripcion.value.trim();
+    const tipo = tipoFoda.value;
+    const defVal  = deficiencia.value;
+    const afeVal  = afectacion.value;
+    const vinc = vinculacion.value;
+    const obj  = objetivo.value.trim();
+
+    const defText = deficiencia.options[deficiencia.selectedIndex]?.text || '';
+    const afeText = afectacion.options[afectacion.selectedIndex]?.text || '';
+
+    if (!desc || !tipo || !defVal || !afeVal || !vinc || !obj) {
+      mensaje.textContent = 'Complete todos los campos antes de agregar.';
+      mensaje.style.color = 'red';
+      return;
+    }
+
+    const nivel = obtenerNivel(defVal, afeVal);
+    const interpretacion = interpretacionPorNivel[nivel];
+    const cuadrante = determinarCuadrante(nivel, vinc);
+    const prioridad = nivelPriorizacion(cuadrante);
+    const interpIntervencion = interpretacionIntervencion(cuadrante);
+
+    contadorRestrictivo++;
+    const id = contadorRestrictivo;
+
+    const nuevo = {
+      id,
+      descripcion: desc,
+      tipo,
+      deficienciaTexto: defText,
+      deficienciaValor: Number(defVal),
+      afectacionTexto: afeText,
+      afectacionValor: Number(afeVal),
+      nivelIncertidumbre: nivel,
+      interpretacionIncertidumbre: interpretacion,
+      vinculacion: vinc,
+      objetivo: obj,
+      cuadrante,
+      prioridad,
+      intervencion: interpIntervencion
+    };
+
+    datosFoda.push(nuevo);
+    guardarEnLocalStorageRestrictivos();
+    agregarFilaDesdeObjeto(nuevo);
+
+    mensaje.textContent = 'Elemento agregado correctamente.';
+    mensaje.style.color = 'green';
+  });
+
+  document.getElementById('btnLimpiar').addEventListener('click', function() {
+    descripcion.value = '';
+    tipoFoda.value = '';
+    deficiencia.value = '';
+    afectacion.value = '';
+    vinculacion.value = '';
+    objetivo.value = '';
+    mensaje.textContent = '';
+  });
+
+  document.getElementById('btnResumen').addEventListener('click', function() {
+    const grupos = { 'I': [], 'II': [], 'III': [], 'IV': [] };
+
+    datosFoda.forEach(obj => {
+      if (grupos[obj.cuadrante]) {
+        grupos[obj.cuadrante].push(`${obj.tipo}: ${obj.descripcion}`);
+      }
+    });
+
+    resumenDiv.innerHTML = `
+      <h2>Resumen por Cuadrante</h2>
+      <div class="cuadrantes-grid">
+        <div class="cuadrante-box quad-I">
+          <div class="cuadrante-titulo">Cuadrante I</div>
+          <div class="cuadrante-etiqueta">Nivel de intervención: Formular estrategia</div>
+          <ul class="cuadrante-items" id="lista-q1"></ul>
+        </div>
+        <div class="cuadrante-box quad-II">
+          <div class="cuadrante-titulo">Cuadrante II</div>
+          <div class="cuadrante-etiqueta">Nivel de intervención: Formular estrategia</div>
+          <ul class="cuadrante-items" id="lista-q2"></ul>
+        </div>
+        <div class="cuadrante-box quad-III">
+          <div class="cuadrante-titulo">Cuadrante III</div>
+          <div class="cuadrante-etiqueta">Nivel de intervención: Aceptar solo si hay gestión</div>
+          <ul class="cuadrante-items" id="lista-q3"></ul>
+        </div>
+        <div class="cuadrante-box quad-IV">
+          <div class="cuadrante-titulo">Cuadrante IV</div>
+          <div class="cuadrante-etiqueta">Nivel de intervención: Mantener controles</div>
+          <ul class="cuadrante-items" id="lista-q4"></ul>
+        </div>
+      </div>
+    `;
+
+    const mapIds = { 'I': 'lista-q1', 'II': 'lista-q2', 'III': 'lista-q3', 'IV': 'lista-q4' };
+    Object.keys(grupos).forEach(q => {
+      const ul = document.getElementById(mapIds[q]);
+      if (!ul) return;
+      if (grupos[q].length === 0) {
+        const li = document.createElement('li');
+        li.textContent = 'Sin elementos asignados.';
+        ul.appendChild(li);
+      } else {
+        grupos[q].forEach(txt => {
+          const li = document.createElement('li');
+          li.textContent = txt;
+          ul.appendChild(li);
+        });
+      }
+    });
+  });
+
+  // ======== MÓDULO APALANCAMIENTO FO =========
+
+  // Mapear nivel de incertidumbre a Nivel de Apalancamiento (Muy Alto / Alto / Medio)
+  function nivelApalancamientoDesdeMatriz(eficienciaVal, afectacionVal) {
+    const niv = matrizIncertidumbre[Number(eficienciaVal)][Number(afectacionVal)];
+    if (niv === 'MUY ALTO') return 'Muy Alto';
+    if (niv === 'ALTO') return 'Alto';
+    return 'Medio'; // MEDIA o BAJA
+  }
+
+  function conclusionDesdeNivelApal(nivelApal) {
+    if (nivelApal === 'Muy Alto') {
+      return 'Apalancarse constantemente en el elemento para el cumplimiento de los objetivos y dar sostenibilidad.';
+    } else if (nivelApal === 'Alto') {
+      return 'Apalancarse cuando se requiera para el cumplimiento de los objetivos.';
+    } else {
+      return 'Considerar como una opción de apalancamiento.';
+    }
+  }
+
+  // DOM FO
+  const descripcionElemento = document.getElementById('descripcionElemento');
+  const tipoElemento        = document.getElementById('tipoElemento');
+  const eficienciaGestion   = document.getElementById('eficienciaGestion');
+  const afectacionCliente   = document.getElementById('afectacionCliente');
+
+  const objetivoTexto       = document.getElementById('objetivoTexto');
+  const vinculacionObjetivo = document.getElementById('vinculacionObjetivo');
+  const listaObjetivosTemp  = document.getElementById('listaObjetivosTemp');
+
+  const btnAgregarObjetivo  = document.getElementById('btnAgregarObjetivo');
+  const btnCalcularFO       = document.getElementById('btnCalcularFO');
+  const btnLimpiarFO        = document.getElementById('btnLimpiarFO');
+  const btnResumenFO        = document.getElementById('btnResumenFO');
+
+  const mensajeFO           = document.getElementById('mensajeFO');
+  const tablaBodyFO         = document.querySelector('#tablaFO tbody');
+  const resumenDivFO        = document.getElementById('resumenApalancamiento');
+
+  let objetivosTemp = [];
+  let datosFO = [];
+  let contadorFO = 0;
+
+  function guardarEnLocalStorageFO() {
+    localStorage.setItem('fodaDatosFO', JSON.stringify(datosFO));
+  }
+
+  function agregarFilaFO(obj) {
+    const fila = document.createElement('tr');
+
+    const objetivosTexto = obj.objetivos
+      .map(o => `${o.objetivo} – (${o.vinculacion})`)
+      .join('<br>');
+
+    fila.innerHTML = `
+      <td>${obj.id}</td>
+      <td>${obj.descripcion}</td>
+      <td>${obj.tipo}</td>
+      <td>${obj.eficienciaTexto}</td>
+      <td>${obj.afectacionTexto}</td>
+      <td>${obj.nivelApalancamiento}</td>
+      <td>${obj.conclusion}</td>
+      <td>${objetivosTexto}</td>
+      <td><button class="btnEliminar">Eliminar</button></td>
+    `;
+
+    fila.querySelector('.btnEliminar').addEventListener('click', () => {
+      datosFO = datosFO.filter(e => e.id !== obj.id);
+      guardarEnLocalStorageFO();
+      fila.remove();
+    });
+
+    tablaBodyFO.appendChild(fila);
+  }
+
+  // Carga inicial FO
+  window.addEventListener('load', () => {
+    const guardadoFO = localStorage.getItem('fodaDatosFO');
+    if (guardadoFO) {
+      datosFO = JSON.parse(guardadoFO);
+      if (!Array.isArray(datosFO)) datosFO = [];
+      contadorFO = datosFO.reduce((max, e) => e.id > max ? e.id : max, 0);
+      datosFO.forEach(obj => agregarFilaFO(obj));
+    }
+  });
+
+  // Agregar objetivo temporal
+  btnAgregarObjetivo.addEventListener('click', () => {
+    const obj = objetivoTexto.value.trim();
+    const vinc = vinculacionObjetivo.value;
+
+    if (!obj || !vinc) {
+      mensajeFO.textContent = 'Ingrese el objetivo y su nivel de vinculación antes de agregar.';
+      mensajeFO.style.color = 'red';
+      return;
+    }
+
+    objetivosTemp.push({ objetivo: obj, vinculacion: vinc });
+
+    const li = document.createElement('li');
+    li.textContent = `${obj} – (${vinc})`;
+    listaObjetivosTemp.appendChild(li);
+
+    objetivoTexto.value = '';
+    vinculacionObjetivo.value = '';
+    mensajeFO.textContent = '';
+  });
+
+  // Agregar elemento FO
+  btnCalcularFO.addEventListener('click', () => {
+    const desc = descripcionElemento.value.trim();
+    const tipo = tipoElemento.value;
+    const efVal = eficienciaGestion.value;
+    const afVal = afectacionCliente.value;
+
+    const efText = eficienciaGestion.options[eficienciaGestion.selectedIndex]?.text || '';
+    const afText = afectacionCliente.options[afectacionCliente.selectedIndex]?.text || '';
+
+    if (!desc || !tipo || !efVal || !afVal) {
+      mensajeFO.textContent = 'Complete descripción, tipo, eficiencia y afectación antes de agregar el elemento.';
+      mensajeFO.style.color = 'red';
+      return;
+    }
+
+    if (objetivosTemp.length === 0) {
+      mensajeFO.textContent = 'Debe agregar al menos un objetivo estratégico relacionado antes de registrar el elemento.';
+      mensajeFO.style.color = 'red';
+      return;
+    }
+
+    const nivelApal = nivelApalancamientoDesdeMatriz(efVal, afVal);
+    const conclusion = conclusionDesdeNivelApal(nivelApal);
+
+    contadorFO++;
+    const id = contadorFO;
+
+    const nuevo = {
+      id,
+      descripcion: desc,
+      tipo,
+      eficienciaTexto: efText,
+      eficienciaValor: Number(efVal),
+      afectacionTexto: afText,
+      afectacionValor: Number(afVal),
+      nivelApalancamiento: nivelApal,
+      conclusion,
+      objetivos: [...objetivosTemp]
+    };
+
+    datosFO.push(nuevo);
+    guardarEnLocalStorageFO();
+    agregarFilaFO(nuevo);
+
+    descripcionElemento.value = '';
+    tipoElemento.value = '';
+    eficienciaGestion.value = '';
+    afectacionCliente.value = '';
+    objetivosTemp = [];
+    listaObjetivosTemp.innerHTML = '';
+    mensajeFO.textContent = 'Elemento agregado correctamente.';
+    mensajeFO.style.color = 'green';
+  });
+
+  // Limpiar FO
+  btnLimpiarFO.addEventListener('click', () => {
+    descripcionElemento.value = '';
+    tipoElemento.value = '';
+    eficienciaGestion.value = '';
+    afectacionCliente.value = '';
+    objetivoTexto.value = '';
+    vinculacionObjetivo.value = '';
+    objetivosTemp = [];
+    listaObjetivosTemp.innerHTML = '';
+    mensajeFO.textContent = '';
+  });
+
+  // Resumen FO
+  btnResumenFO.addEventListener('click', () => {
+    const grupos = {
+      'Muy Alto': [],
+      'Alto': [],
+      'Medio': []
+    };
+
+    datosFO.forEach(obj => {
+      obj.objetivos.forEach(o => {
+        const mix = `${obj.tipo}: ${obj.descripcion} → Objetivo: ${o.objetivo} (Vinculación: ${o.vinculacion})`;
+        if (grupos[obj.nivelApalancamiento]) {
+          grupos[obj.nivelApalancamiento].push(mix);
+        }
+      });
+    });
+
+    resumenDivFO.innerHTML = `
+      <h2>Resumen de Apalancamiento</h2>
+      <div class="resumen-grid">
+        <div class="resumen-box apal-muy-alto">
+          <h3>Apalancamiento Muy Alto</h3>
+          <div class="resumen-etiqueta">Apalancarse constantemente en el elemento para el cumplimiento de los objetivos y dar sostenibilidad.</div>
+          <ul id="lista-apal-muy-alto"></ul>
+        </div>
+        <div class="resumen-box apal-alto">
+          <h3>Apalancamiento Alto</h3>
+          <div class="resumen-etiqueta">Apalancarse cuando se requiera para el cumplimiento de los objetivos.</div>
+          <ul id="lista-apal-alto"></ul>
+        </div>
+        <div class="resumen-box apal-medio">
+          <h3>Apalancamiento Medio</h3>
+          <div class="resumen-etiqueta">Considerar como una opción de apalancamiento.</div>
+          <ul id="lista-apal-medio"></ul>
+        </div>
+      </div>
+    `;
+
+    const mapIds = {
+      'Muy Alto': 'lista-apal-muy-alto',
+      'Alto': 'lista-apal-alto',
+      'Medio': 'lista-apal-medio'
+    };
+
+    Object.keys(grupos).forEach(nivel => {
+      const ul = document.getElementById(mapIds[nivel]);
+      if (!ul) return;
+      if (grupos[nivel].length === 0) {
+        const li = document.createElement('li');
+        li.textContent = 'Sin elementos asignados.';
+        ul.appendChild(li);
+      } else {
+        grupos[nivel].forEach(txt => {
+          const li = document.createElement('li');
+          li.textContent = txt;
+          ul.appendChild(li);
+        });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
